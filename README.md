@@ -85,7 +85,7 @@ src/
 ## Como os Usuários Podem Utilizá-lo
 
 ### 1. Acessando a versão publicada (Web)
-- **URL da aplicação:** *(adicione aqui o link publicado na Vercel, Netlify ou Render)*
+- **URL da aplicação:** [https://fiap-front-end-engineering.vercel.app](https://fiap-front-end-engineering.vercel.app)
 
 Basta acessar o link pelo navegador (desktop ou celular):
 1. Na tela **Início**, clique em **Explorar vocabulário** ou toque na **Palavra em destaque**.
@@ -103,8 +103,8 @@ Basta acessar o link pelo navegador (desktop ou celular):
 
 ```bash
 # 1. Clonar o repositório
-git clone <URL_DO_SEU_REPOSITORIO>
-cd fiap-front-end-engineering
+git clone https://github.com/RaioneNascimento/work-front-end-engineering.git
+cd work-front-end-engineering
 
 # 2. Instalar dependências
 yarn install
@@ -116,7 +116,7 @@ cp .env.example .env
 Verifique o arquivo `.env`:
 
 ```env
-EXPO_PUBLIC_API_URL=https://one1aojr-bff.onrender.com
+EXPO_PUBLIC_API_URL=https://one1aojr-bff.onrender.com/ask
 ```
 
 > **Atenção:** Variáveis com prefixo `EXPO_PUBLIC_` ficam visíveis no bundle do cliente. Nunca armazene chaves privadas ou segredos da OpenAI no front-end.
@@ -175,9 +175,30 @@ yarn build:web
 
 ## Métricas de Web Vitals (Lighthouse)
 
-> Após realizar o deploy, abra a URL publicada no Google Chrome, execute o **Lighthouse** (*DevTools -> Lighthouse -> Navigation*), salve o print em `docs/lighthouse.png` e descomente a linha da imagem abaixo.
+Relatório gerado com o **Lighthouse** (*Chrome DevTools -> Lighthouse -> Navigation*) sobre a versão publicada em [`https://fiap-front-end-engineering.vercel.app/`](https://fiap-front-end-engineering.vercel.app/), em 07/12/2026.
 
-<!-- ![Relatório Lighthouse](./docs/lighthouse.png) -->
+📄 **Relatório completo:** [`lighthouse.pdf`](./lighthouse.pdf)
+
+### Pontuações
+
+| Categoria | Pontuação |
+| --- | :---: |
+| Performance | 🟠 74 |
+| Accessibility | 🟢 96 |
+| Best Practices | 🟢 100 |
+| SEO | 🟠 82 |
+
+### Métricas obtidas
+
+| Métrica | Resultado | Meta recomendada |
+| --- | :---: | :---: |
+| First Contentful Paint (FCP) | 🔴 4.3 s | até 1.8 s |
+| Largest Contentful Paint (LCP) | 🔴 4.4 s | até 2.5 s |
+| Total Blocking Time (TBT) | 🟢 50 ms | até 200 ms |
+| Cumulative Layout Shift (CLS) | 🟢 0 | até 0.1 |
+| Speed Index | 🔴 4.3 s | até 3.4 s |
+
+Os principais pontos de melhoria apontados pelo relatório são **reduzir JavaScript não utilizado** (economia estimada de 124 KiB) e **minificar o JavaScript** (3 KiB), o que tende a melhorar FCP e LCP.
 
 ### Significado das métricas avaliadas
 - **LCP (Largest Contentful Paint):** mede o tempo de carregamento até o maior elemento visível na tela (título ou card principal) ser renderizado. Meta recomendada: até `2.5s`.
@@ -193,7 +214,7 @@ yarn build:web
 
 Caso tenha dúvidas sobre o projeto, encontre algum bug ou queira contribuir:
 
-- **Problemas e dúvidas do projeto:** abra uma *Issue* diretamente na aba **Issues** deste repositório no GitHub informando os passos para reproduzir o comportamento.
+- **Problemas e dúvidas do projeto:** abra uma *Issue* diretamente na aba [**Issues** deste repositório no GitHub](https://github.com/RaioneNascimento/work-front-end-engineering/issues) informando os passos para reproduzir o comportamento.
 - **Dúvidas sobre o BFF:** consulte o repositório base da API em [`jaisonschmidt/fiap-bff`](https://github.com/jaisonschmidt/fiap-bff).
 - **Documentação das tecnologias utilizadas:**
   - [Documentação do Expo](https://docs.expo.dev/)
@@ -205,6 +226,8 @@ Caso tenha dúvidas sobre o projeto, encontre algum bug ou queira contribuir:
 
 ## Autores do Projeto
 
-| Nome | RM / Turma | GitHub |
+| Nome | RM | GitHub |
 | :--- | :--- | :--- |
-| *(Seu Nome Completo)* | *(RM / 11AOJR)* | *([@seu-usuario](https://github.com/seu-usuario))* |
+| Italo Almeida | RM 373249 | — |
+| Raione Nascimento | RM 370265 | [@RaioneNascimento](https://github.com/RaioneNascimento) |
+| Matheus Sanches Garcia | RM 372951 | — |
