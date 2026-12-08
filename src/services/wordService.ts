@@ -1,4 +1,4 @@
-import { api, ASK_ENDPOINT } from "@/services/api";
+import { api, baseURL } from "@/services/api";
 import type { VocabularyWord } from "@/types/word";
 
 function isValidWord(item: unknown): item is VocabularyWord {
@@ -27,7 +27,7 @@ function normalizeWord(item: VocabularyWord): VocabularyWord {
  */
 export const wordService = {
   async list(signal?: AbortSignal): Promise<VocabularyWord[]> {
-    const { data } = await api.get<unknown>(ASK_ENDPOINT, { signal });
+    const { data } = await api.get<unknown>(baseURL, { signal });
     const rawList = Array.isArray(data)
       ? data
       : data && typeof data === "object" && Array.isArray((data as { words?: unknown }).words)

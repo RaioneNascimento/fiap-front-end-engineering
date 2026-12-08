@@ -23,7 +23,7 @@ Aplicação web e mobile desenvolvida para a disciplina de **Front-end Engineeri
 
 O **FIAP Vocabulary** tem como finalidade expandir o vocabulário em inglês de estudantes e profissionais de tecnologia de forma prática e acessível.
 
-A aplicação consome o endpoint `/ask` de um BFF em Node.js integrado à OpenAI, que retorna dinamicamente uma lista de palavras no formato:
+A aplicação consome o endpoint `/vocabulary` de um BFF em Node.js integrado à OpenAI, que retorna dinamicamente uma lista de palavras no formato:
 
 ```json
 [
@@ -44,7 +44,7 @@ A interface organiza cada termo com definição clara e contexto real de uso, fu
 - **Tela inicial com destaque:** exibe o status de conexão com o BFF, um resumo do propósito do app e uma palavra em destaque clicável.
 - **Lista de vocabulário:** apresenta as palavras retornadas pela API com prévia da explicação e do exemplo de uso.
 - **Busca em tempo real:** filtra instantaneamente por palavra, descrição ou caso de uso.
-- **Geração de novas palavras:** botão dedicado (**Novas palavras**) e *pull-to-refresh* no mobile para consultar novamente o BFF `/ask`.
+- **Geração de novas palavras:** botão dedicado (**Novas palavras**) e *pull-to-refresh* no mobile para consultar novamente o BFF `/vocabulary`.
 - **Tela de detalhes:** exibe explicação completa, exemplo de uso contextualizado e botão **Ouvir** (pronúncia em inglês via *Web Speech API* na versão web).
 - **Resiliência e fallback:** tratamento de *cold start* do Render (timeout configurado para 45s), banner de erro amigável com botão de nova tentativa e palavras locais de demonstração para o usuário não ficar bloqueado offline.
 
@@ -116,7 +116,7 @@ cp .env.example .env
 Verifique o arquivo `.env`:
 
 ```env
-EXPO_PUBLIC_API_URL=https://one1aojr-bff.onrender.com/ask
+EXPO_PUBLIC_API_URL=https://fiap-english-bff.onrender.com/api/vocabulary
 ```
 
 > **Atenção:** Variáveis com prefixo `EXPO_PUBLIC_` ficam visíveis no bundle do cliente. Nunca armazene chaves privadas ou segredos da OpenAI no front-end.
@@ -168,8 +168,8 @@ yarn build:web
 
 ## API / BFF Utilizado
 
-- **URL pública da API:** `https://one1aojr-bff.onrender.com/ask` *(ou substitua pela URL da sua própria API no Render)*
-- **Repositório da API:** `https://github.com/jaisonschmidt/fiap-bff` *(ou substitua pelo link do seu repositório da API)*
+- **URL pública da API:** `https://fiap-english-bff.onrender.com/api/vocabulary` *(ou substitua pela URL da sua própria API no Render)*
+- **Repositório da API:** `https://github.com/raionenascimento/fiap-english-bff` *(ou substitua pelo link do seu repositório da API)*
 
 ---
 
